@@ -2,95 +2,215 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b20">
-  <title>SALMA'S SECRET WORLD 💜</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100817">
+<title>SALMA'S SECRET WORLD 💜</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="stars" aria-hidden="true"></div>
+<div class="stars" id="stars"></div>
+<div class="particles" id="particles"></div>
 
-  <main class="world">
+<header class="topbar">
+  <span class="brand">✦ SALMA'S SECRET WORLD</span>
+  <span class="progress" id="progress">01 / 05</span>
+</header>
 
-    <!-- شاشة البداية -->
-    <section class="welcome" id="welcome">
+<main class="world">
 
-      <div class="moon">☾</div>
+<!-- WELCOME -->
+<section class="scene active" id="welcome">
+  <div class="moon">☾</div>
+  <p class="eyebrow">A SECRET WORLD MADE FOR YOU</p>
+  <h1>SALMA'S<br><span>SECRET WORLD</span></h1>
+  <p class="description">
+    أهلاً بكِ في عالمك السري 💜<br>
+    في مكان بعيد بين النجوم، في حكاية مستنيّتك...
+  </p>
+  <button class="main-btn" onclick="enterWorld()">افتحي البوابة ✨</button>
+  <div class="welcome-butterfly">🦋</div>
+  <div class="secret-star" onclick="findSecret()">✦</div>
+</section>
 
-      <p class="small-title">
-        A LITTLE WORLD MADE FOR YOU
-      </p>
+<!-- ENTRANCE -->
+<section class="scene" id="entrance">
+  <p class="eyebrow">CHAPTER ONE · THE ENTRANCE</p>
+  <h2>وصلتي يا سلومي! 💜</h2>
+  <p class="description">
+    أووووبس! مسكتيني! 🙊<br>
+    أنا لومي، حارسة هالعالم الصغير.<br>
+    كنت مستنيّتك من زمان!
+  </p>
 
-      <h1>
-        SALMA'S<br>
-        <span>SECRET WORLD</span>
-      </h1>
+  <div class="lumi-stage">
+    <div class="lumi-art">
+      <div class="wing left-wing"></div>
+      <div class="wing right-wing"></div>
+      <div class="butterfly-body"></div>
+      <div class="sparkle s1">✦</div>
+      <div class="sparkle s2">✧</div>
+      <div class="sparkle s3">✦</div>
+    </div>
+    <div class="lumi-name">L U M I</div>
+  </div>
 
-      <p class="welcome-text">
-        في عالم صغير مخبّى بين النجوم...<br>
-        في مغامرة مستنيّتك 💜
-      </p>
+  <div class="speech" id="lumiSpeech">
+    تعالي! بدي أفرجيكي سرّ صغير 🤫
+  </div>
 
-      <button id="enterWorld">
-        ادخلي عالمك ✨
-      </button>
+  <div class="video-slot">
+    <span class="video-icon">▶</span>
+    <div>
+      <strong>مفاجأتك الأولى</strong>
+      <small>الفيديو الأول رح يظهر هون</small>
+    </div>
+  </div>
+  <button class="main-btn" onclick="goTo('crazy')">يلا يا لومي! 🦋</button>
+</section>
 
-      <div class="butterfly">🦋</div>
+<!-- CRAZY ROOM -->
+<section class="scene" id="crazy">
+  <p class="eyebrow">CHAPTER TWO · THE CRAZY ROOM</p>
+  <h2>غرفة الهبل 😂</h2>
+  <p class="description">
+    وصلنا لمكان ممنوع فيه الجدية!<br>
+    جاوبي بصراحة... لومي مراقبتك 👀
+  </p>
 
-    </section>
+  <div class="game-card">
+    <div class="question-number">QUESTION 01</div>
+    <h3 id="crazyQuestion">لو صحيتِ ولقيتي حالك غير مرئية، شو أول إشي بتعمليه؟</h3>
+    <div class="choices" id="crazyChoices">
+      <button onclick="answerCrazy(this)">أخوف الناس 🙊</button>
+      <button onclick="answerCrazy(this)">أروح آكل بدون ما حدا يشوفني 😂</button>
+      <button onclick="answerCrazy(this)">أرجع أنام، مش ناقصني 🤣</button>
+    </div>
+    <p class="feedback" id="crazyFeedback"></p>
+    <button class="next-btn" id="crazyNext" onclick="nextCrazy()" hidden>السؤال التالي ←</button>
+  </div>
 
+  <div class="video-slot">
+    <span class="video-icon">▶</span>
+    <div>
+      <strong>مكافأة الغرفة المجنونة</strong>
+      <small>الفيديو الثاني رح يظهر هون</small>
+    </div>
+  </div>
+  <button class="main-btn" onclick="goTo('lucky')">خلصنا هبل؟ يلا! 😂</button>
+</section>
 
-    <!-- الجزيرة السحرية -->
-    <section class="island" id="island">
+<!-- LUCKY CHEST -->
+<section class="scene" id="lucky">
+  <p class="eyebrow">CHAPTER THREE · THE LUCKY CHEST</p>
+  <h2>صندوق الحظ الذهبي ✨</h2>
+  <p class="description">
+    لومي خبّتلك مفاجآت داخل الصندوق.<br>
+    لفي العجلة وشوفي شو حظك!
+  </p>
 
-      <p class="chapter">CHAPTER ONE</p>
+  <div class="chest">🎁</div>
+  <div class="wheel-pointer">▼</div>
+  <div class="wheel" id="wheel">
+    <div class="wheel-center">L</div>
+    <span class="wheel-label label1">رسالة 💌</span>
+    <span class="wheel-label label2">مهمة ⭐</span>
+    <span class="wheel-label label3">مفاجأة 🎁</span>
+    <span class="wheel-label label4">حظك 🙊</span>
+  </div>
+  <button class="main-btn" id="spinButton" onclick="spinWheel()">لفّي العجلة!</button>
+  <div class="game-card result" id="wheelResult">
+    مفاجأتك رح تظهر هون 💜
+  </div>
 
-      <h2>مرحباً يا سلومي 💜</h2>
+  <div class="video-slot">
+    <span class="video-icon">▶</span>
+    <div>
+      <strong>سر الصندوق</strong>
+      <small>الفيديو الثالث رح يظهر هون</small>
+    </div>
+  </div>
+  <button class="main-btn" onclick="goTo('mirror')">للمرآة السحرية 🪞</button>
+</section>
 
-      <p class="story">
-        وصلتي أخيراً للجزيرة السحرية!
-        بس استني... شكله في حدا هون 👀
-      </p>
+<!-- MAGIC MIRROR -->
+<section class="scene" id="mirror">
+  <p class="eyebrow">CHAPTER FOUR · THE MAGIC MIRROR</p>
+  <h2>المرآة السحرية 🪞</h2>
+  <p class="description">
+    المرآة ما بتكشف الأسرار بسهولة!<br>
+    عندك لغز لازم تحليه.
+  </p>
 
+  <div class="mirror">
+    <div class="mirror-shine">✧</div>
+    <div class="mirror-question">❓</div>
+    <p>شيء كل ما أخذتي منه كبر... شو هو؟</p>
+    <div class="choices">
+      <button onclick="answerMirror('الحفرة',this)">الحفرة</button>
+      <button onclick="answerMirror('الكتاب',this)">الكتاب</button>
+      <button onclick="answerMirror('العمر',this)">العمر</button>
+    </div>
+    <p id="mirrorFeedback" class="feedback"></p>
+  </div>
 
-      <!-- عالم لومي -->
-      <div class="magic-scene">
+  <div class="video-slot">
+    <span class="video-icon">▶</span>
+    <div>
+      <strong>ما وراء المرآة</strong>
+      <small>الفيديو الرابع رح يظهر هون</small>
+    </div>
+  </div>
+  <button class="main-btn" onclick="goTo('final')">جاهزة للبوابة الأخيرة؟ 💜</button>
+</section>
 
-        <div class="lumi">
+<!-- FINAL -->
+<section class="scene" id="final">
+  <p class="eyebrow">CHAPTER FIVE · THE FINAL GATE</p>
+  <div class="final-star">✦</div>
+  <h2>وصلنا للنهاية يا سلومي 💜</h2>
+  <p class="description">
+    كل مغامرة إلها نهاية...<br>
+    بس الحكايات الحلوة بتضل بالقلب.
+  </p>
 
-          <div class="lumi-wing">🦋</div>
+  <div class="final-video">
+    <span class="video-icon">▶</span>
+    <h3>آخر مفاجأة 🎬</h3>
+    <p>الفيديو الخامس رح يكون هون</p>
+  </div>
 
-          <span>LUMI</span>
+  <div class="final-message">
+    <h3>إلى سلومي... 💜</h3>
+    <p>
+      سنة جديدة، وأمنيات جديدة، وضحكات أكثر.
+      بتمنى تكون أيامك الجاية مليانة راحة وفرح،
+      وتلاقي فيها كل الأشياء الحلوة اللي بتستاهليها.
+    </p>
+    <p class="love">كل سنة وإنتِ بخير يا سلومي 🫂</p>
+    <p class="year">HELLO 2027 ✨</p>
+  </div>
 
-          <div class="lumi-glow">
-            ✨ ✦ ✧ ✦ ✨
-          </div>
+  <button class="main-btn" onclick="showFinalSurprise()">لومي عندها آخر كلمة 🙊</button>
+  <div class="speech" id="finalSurprise" hidden>
+    خلص خلص... بس لا تنسيني! بحبكوااا 🦋💜
+  </div>
+</section>
 
-        </div>
+<!-- SECRET -->
+<div class="secret-message" id="secretMessage" hidden>
+  <div class="secret-box">
+    <span>⭐</span>
+    <h3>لقيتي السر!</h3>
+    <p>مش كل النجوم بتدل على الطريق... بعضها هو المفاجأة نفسها 💜</p>
+    <button onclick="closeSecret()">سكرّي السر 🙊</button>
+  </div>
+</div>
 
-      </div>
+</main>
 
-
-      <!-- كلام لومي -->
-      <div class="speech" id="speech">
-        أووووبس! مسكتيني! 🙊
-      </div>
-
-      <p class="hint">
-        رحلتك لسه بأولها...
-      </p>
-
-    </section>
-
-  </main>
-
-  <footer>
-    MADE WITH LOVE 💜
-  </footer>
-
-  <script src="script.js"></script>
-
+<footer>MADE WITH LOVE · JUST FOR SALMA 💜</footer>
+<script src="script.js"></script>
 </body>
 </html>
