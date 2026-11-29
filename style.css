@@ -12,7 +12,7 @@ body {
   font-family: 'Cairo', sans-serif;
   color: #fff;
   background:
-    radial-gradient(ellipse at 50% 85%, #44216c 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 85%, #542579 0%, transparent 48%),
     radial-gradient(ellipse at 15% 20%, #29204c 0%, transparent 45%),
     linear-gradient(160deg, #090714, #171027 55%, #090714);
   overflow-x: hidden;
@@ -23,13 +23,12 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .35;
+  opacity: .4;
   background-image:
     radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
     radial-gradient(2px 2px at 70% 20%, #d9b8ff 99%, transparent),
     radial-gradient(2px 2px at 40% 75%, white 99%, transparent),
-    radial-gradient(2px 2px at 85% 65%, #e6baff 99%, transparent),
-    radial-gradient(1px 1px at 60% 45%, white 99%, transparent);
+    radial-gradient(2px 2px at 85% 65%, #e6baff 99%, transparent);
   background-size: 220px 220px;
   animation: starsMove 18s linear infinite;
 }
@@ -60,8 +59,14 @@ body::before {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .moon {
@@ -120,9 +125,15 @@ button:active {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-18px) rotate(8deg); }
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
 }
+
+/* LUMI'S MAGICAL WORLD */
 
 .island {
   display: none;
@@ -137,51 +148,154 @@ h2 {
 
 .magic-scene {
   position: relative;
-  min-height: 220px;
+  min-height: 330px;
   margin: 30px 0;
   border-radius: 30px;
-  border: 1px solid #b68ae966;
+  border: 1px solid #c99aff66;
   background:
-    radial-gradient(ellipse at 50% 100%, #8e52b466, transparent 65%),
+    radial-gradient(ellipse at 50% 65%, #9e55d766, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, #54216e, transparent 70%),
     linear-gradient(160deg, #30204c, #151027);
-  box-shadow: 0 0 35px #a85bff33;
+  box-shadow:
+    0 0 35px #a85bff33,
+    inset 0 0 35px #a85bff22;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.avatar, .lumi {
+/* The butterfly */
+
+.lumi {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-}
-
-.avatar-head {
-  font-size: 65px;
-  filter: drop-shadow(0 0 15px #e0aaff);
+  gap: 12px;
+  animation: lumiFloat 3s ease-in-out infinite;
 }
 
 .lumi-wing {
-  font-size: 65px;
-  filter: drop-shadow(0 0 18px #cf8bff);
-  animation: float 2.5s ease-in-out infinite;
+  position: relative;
+  width: 180px;
+  height: 145px;
+  font-size: 0;
+  background:
+    linear-gradient(#fff, #e7baff) center / 9px 60px no-repeat;
+  filter: drop-shadow(0 0 15px #d88aff);
+  animation: wingFlutter 1.2s ease-in-out infinite;
 }
 
-.avatar span, .lumi span {
-  font-size: 11px;
-  color: #e3c0ff;
-  letter-spacing: 3px;
+/* Left and right glowing wings */
+
+.lumi-wing::before,
+.lumi-wing::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  width: 82px;
+  height: 115px;
+  background:
+    radial-gradient(ellipse at 65% 38%, #fff0ff 0 3%, transparent 9%),
+    radial-gradient(ellipse at 55% 65%, #ffb9f1 0 4%, transparent 12%),
+    linear-gradient(135deg, #f5c7ff, #c58aff 45%, #813bc1 85%);
+  border: 2px solid #f4d5ff;
+  box-shadow:
+    0 0 15px #dc9cff,
+    0 0 30px #a95aff;
 }
+
+.lumi-wing::before {
+  left: 4px;
+  border-radius: 90% 15% 80% 25%;
+  clip-path: polygon(0 0, 100% 12%, 95% 65%, 60% 100%, 35% 75%, 0 55%);
+  transform: rotate(-13deg);
+  transform-origin: right center;
+  animation: leftWing 1.2s ease-in-out infinite;
+}
+
+.lumi-wing::after {
+  right: 4px;
+  border-radius: 15% 90% 25% 80%;
+  clip-path: polygon(0 12%, 100% 0, 100% 55%, 65% 75%, 40% 100%, 5% 65%);
+  transform: rotate(13deg);
+  transform-origin: left center;
+  animation: rightWing 1.2s ease-in-out infinite;
+}
+
+@keyframes wingFlutter {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.94); }
+}
+
+@keyframes leftWing {
+  0%, 100% { transform: rotate(-13deg) scaleX(1); }
+  50% { transform: rotate(-25deg) scaleX(.85); }
+}
+
+@keyframes rightWing {
+  0%, 100% { transform: rotate(13deg) scaleX(1); }
+  50% { transform: rotate(25deg) scaleX(.85); }
+}
+
+@keyframes lumiFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+.lumi span {
+  font-size: 13px;
+  color: #f2d4ff;
+  letter-spacing: 6px;
+  text-shadow: 0 0 15px #e4aaff;
+  font-weight: 700;
+}
+
+.lumi-glow {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  width: 230px;
+  transform: translateX(-50%);
+  color: #f5d5ff;
+  font-size: 19px;
+  letter-spacing: 14px;
+  text-shadow:
+    0 0 10px white,
+    0 0 20px #d58aff;
+  animation: sparkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: .35;
+    transform: translateX(-50%) scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* Lumi's speech */
 
 .speech {
   display: inline-block;
   padding: 13px 22px;
-  background: #f0dfff;
+  background: linear-gradient(135deg, #f8e7ff, #dfc0ff);
   color: #49265e;
+  border: 1px solid #fff;
   border-radius: 20px;
   font-weight: 700;
   box-shadow: 0 0 25px #c78aff66;
+  animation: speechFloat 3s ease-in-out infinite;
+}
+
+@keyframes speechFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .hint {
@@ -201,7 +315,19 @@ footer {
 }
 
 @media (max-width: 380px) {
-  .world { padding: 25px 14px; }
-  h1 { font-size: 34px; }
-  .magic-scene { min-height: 190px; }
+  .world {
+    padding: 25px 14px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .magic-scene {
+    min-height: 290px;
+  }
+
+  .lumi-wing {
+    transform: scale(.9);
+  }
 }
