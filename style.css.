@@ -1,0 +1,207 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Cairo', sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 85%, #44216c 0%, transparent 48%),
+    radial-gradient(ellipse at 15% 20%, #29204c 0%, transparent 45%),
+    linear-gradient(160deg, #090714, #171027 55%, #090714);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
+    radial-gradient(2px 2px at 70% 20%, #d9b8ff 99%, transparent),
+    radial-gradient(2px 2px at 40% 75%, white 99%, transparent),
+    radial-gradient(2px 2px at 85% 65%, #e6baff 99%, transparent),
+    radial-gradient(1px 1px at 60% 45%, white 99%, transparent);
+  background-size: 220px 220px;
+  animation: starsMove 18s linear infinite;
+}
+
+@keyframes starsMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-220px); }
+}
+
+.world {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 650px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 35px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.welcome, .island {
+  width: 100%;
+  animation: appear 1.3s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.moon {
+  color: #f7dcff;
+  font-size: 65px;
+  text-shadow: 0 0 30px #d99cff;
+  margin-bottom: 15px;
+}
+
+.small-title, .chapter {
+  color: #d7b5ff;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(34px, 9vw, 55px);
+  line-height: 1.35;
+  letter-spacing: 2px;
+  text-shadow: 0 0 30px #a65aff;
+}
+
+h1 span {
+  color: #e4b9ff;
+}
+
+.welcome-text, .story {
+  color: #d8cce8;
+  line-height: 2.1;
+  margin: 25px auto;
+  font-size: 15px;
+}
+
+button {
+  border: 1px solid #d6aaff;
+  background: linear-gradient(135deg, #7c42a8, #42215f);
+  color: white;
+  padding: 13px 30px;
+  border-radius: 40px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #9b55cc66;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.butterfly {
+  font-size: 42px;
+  margin-top: 40px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+.island {
+  display: none;
+  animation: appear 1.2s ease both;
+}
+
+h2 {
+  color: #edc9ff;
+  font-size: 27px;
+  text-shadow: 0 0 20px #b96bff;
+}
+
+.magic-scene {
+  position: relative;
+  min-height: 220px;
+  margin: 30px 0;
+  border-radius: 30px;
+  border: 1px solid #b68ae966;
+  background:
+    radial-gradient(ellipse at 50% 100%, #8e52b466, transparent 65%),
+    linear-gradient(160deg, #30204c, #151027);
+  box-shadow: 0 0 35px #a85bff33;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.avatar, .lumi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-head {
+  font-size: 65px;
+  filter: drop-shadow(0 0 15px #e0aaff);
+}
+
+.lumi-wing {
+  font-size: 65px;
+  filter: drop-shadow(0 0 18px #cf8bff);
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.avatar span, .lumi span {
+  font-size: 11px;
+  color: #e3c0ff;
+  letter-spacing: 3px;
+}
+
+.speech {
+  display: inline-block;
+  padding: 13px 22px;
+  background: #f0dfff;
+  color: #49265e;
+  border-radius: 20px;
+  font-weight: 700;
+  box-shadow: 0 0 25px #c78aff66;
+}
+
+.hint {
+  color: #c6a9df;
+  margin-top: 30px;
+  font-size: 13px;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 15px;
+  color: #a88abf;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+@media (max-width: 380px) {
+  .world { padding: 25px 14px; }
+  h1 { font-size: 34px; }
+  .magic-scene { min-height: 190px; }
+}
